@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Backend Test Submission</title>
+</head>
+<body>
+  <h1>Send Message to Backend</h1>
+  
+  <form id="logForm">
+    <input type="text" id="message" placeholder="Enter a message" required />
+    <button type="submit">Send</button>
+  </form>
+
+  <pre id="response" style="margin-top:20px; background:#f0f0f0; padding:10px;"></pre>
+
+  <script>
+    const form = document.getElementById("logForm");
+    const responseDiv = document.getElementById("response");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const message = document.getElementById("message").value;
+
+      try {
+        const res = await fetch("http://localhost:3001/api/log", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ message }),
+        });
+
+        const data = await res.json();
+        responseDiv.innerText = JSON.stringify(data, null, 2);
+      } catch (err) {
+        responseDiv.innerText = "Error: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
